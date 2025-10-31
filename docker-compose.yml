@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  aggregator:
+    # Build image dari Dockerfile di direktori saat ini
+    build: .
+    container_name: aggregator_service
+    ports:
+      # Map port 8080 di host ke 8080 di container
+      - "8080:8080"
+    volumes:
+      # Mount volume untuk persistensi database SQLite
+      # Data di ./persistent_data akan tetap ada meskipun container dihentikan/dihapus
+      - ./persistent_data:/app/persistent_data
+    restart: always
+
+  publisher:
+    # Menggunakan image yang sama, tapi override CMD
+    build: .
+    container_name: publisher_load_test
+    # Menjalankan skrip publisher
+    command: ["python", "-m", "src.publisher_script"]
+    depends_on:
+      # Pastikan publisher baru berjalan setelah aggregator siap
+      - aggregator
+    # Tidak perlu expose port, hanya komunikasi internal
+    # Jaringan 'default' akan dibuat oleh Compose

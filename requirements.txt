@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+aiosqlite
+pydantic
+
+# Dependensi untuk testing
+pytest
+pytest-asyncio
+httpx
+
+# Dependensi untuk publisher_script (bonus)
+requests
