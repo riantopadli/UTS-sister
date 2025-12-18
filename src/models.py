@@ -1,23 +1,23 @@
-from pydantic import BaseModel, Field
-from typing import Dict, Any
+from pydantic import BaseModel, Field, ConfigDict  # Tambah ConfigDict
 from datetime import datetime
+from typing import Dict, Any
 
 class Event(BaseModel):
-    """
-    Model Pydantic untuk validasi skema event yang masuk.
-    """
-    topic: str = Field(..., min_length=1)
-    event_id: str = Field(..., min_length=1)
+    topic: str
+    event_id: str = Field(..., description="ID unik untuk deduplikasi")
     timestamp: datetime
-    source: str = Field(..., min_length=1)
+    source: str
     payload: Dict[str, Any]
 
-class StatsResponse(BaseModel):
-    """
-    Model Pydantic untuk response endpoint /stats.
-    """
-    received: int
-    unique_processed: int
-    duplicate_dropped: int
-    topics: list[str]
-    uptime_seconds: float
+    # Ganti class Config lama dengan model_config
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "topic": "user-login",
+                "event_id": "evt_12345",
+                "timestamp": "2023-10-27T10:00:00Z",
+                "source": "auth-service",
+                "payload": {"user_id": 99, "status": "success"}
+            }
+        }
+    )

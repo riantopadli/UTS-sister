@@ -1,12 +1,6 @@
 fastapi
 uvicorn[standard]
-aiosqlite
 pydantic
-
-# Dependensi untuk testing
+aiosqlite
 pytest
-pytest-asyncio
 httpx
-
-# Dependensi untuk publisher_script (bonus)
-requests
